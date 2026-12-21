@@ -1,7 +1,7 @@
 namespace web_static;
 import std;
 import os;
-fn static_diagnostic(rc: i64) -> const u8[:] {
+inline fn static_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; } if rc == 400 { return "invalid request path"; } if rc == 403 { return "disallowed asset"; } if rc == 404 { return "not found"; } if rc == 413 { return "asset too large"; } return "asset unavailable";
 }
 fn resolve_asset(target: const u8[:], prefix: const u8[:], out: u8[>..]&) -> i64 {
